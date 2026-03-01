@@ -8,6 +8,7 @@ import easyswimm from '../assets/easyswimm.png'
 import froza from '../assets/froza.png'
 import tqf from '../assets/tqf.png'
 import lemon from '../assets/lemon.png'
+import sp from '../assets/sp.png'
 
 interface Project {
   id: number;
@@ -91,6 +92,20 @@ const projects: Project[] = [
     github: 'https://github.com/hammadalla/Best-Beef',
     demo: 'http://www.thequalityfood.com/',
     Live: true,
+  },
+  {
+    id: 6,
+    title: 'Special makers',
+    description: ' Developed the frontend for Special Makers, a Dubai-based luxury interior design and fit-out company. ',
+    longDescription:
+      'Developed the frontend for Special Makers, a Dubai-based luxury interior design and fit-out company. ',
+    image: sp,
+    tags: ['Html', 'Bootstrap', 'CSS', 'js', 'Responsive UI'],
+    category: 'frontend',
+    type: 'web',
+    github: 'https://specialmakers.ae/',
+    demo: 'https://specialmakers.ae/',
+    Live:true,
   },
   {
     id: 6,
