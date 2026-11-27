@@ -14,27 +14,27 @@ interface Experience {
 const experiences: Experience[] = [
   {
     id: 1,
-    role: 'Frontend Developer',
+    role: 'Front-End React Developer',
     company: 'Mont Wolf Company',
-    location: 'First gathering , Egypt',
-    duration: '2025 - Present',
+    location: 'New Cairo, Egypt',
+    duration: '2025',
     description: 'Built responsive UI for the Gawazy project using React.js. Converted Figma designs into pixel-perfect, production-ready interfaces. Developed reusable components and integrated REST APIs. Improved performance and overall user experience.',
   },
   {
     id: 2,
-    role: 'Frontend Developer , Web Designer',
-    company: 'Idea World web Company.',
+    role: 'Web Designer / Front-End Developer',
+    company: 'Idea World Web Company',
     location: 'Haram, Egypt',
-    duration: '2022 - 2024',
+    duration: '2023 - 2025',
     description: 'Developed and optimized responsive websites, improving page load performance and user engagement. Worked on 10+ projects in collaboration with designers and back-end developers. Improved UI performance and maintainability through refactoring and asset optimization.',
   },
   {
     id: 3,
-    role: 'Front-End Development Instructor',
-    company: 'Al-Hareefa Platform , Digital Egypt Pioneers Initiative',
+    role: 'Front-End Developer',
+    company: 'Al-Hareefa Platform, Digital Egypt Pioneers Initiative',
     location: 'Online',
-    duration: '2024 - 2025',
-    description: 'Front-End Development Instructor at Al-Hareefa Platform, part of the Digital Egypt Pioneers Initiative under the patronage of the Ministry of Communications and Information Technology. I teach students web development skills and assist them in starting their careers as freelance front-end developers',
+    duration: '2025',
+    description: 'Worked as a front-end developer at Al-Hareefa Platform, part of the Digital Egypt Pioneers Initiative under the patronage of the Ministry of Communications and Information Technology.',
   },
 ];
 

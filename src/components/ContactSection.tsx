@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Mail, MapPin, Phone, Github, Linkedin, Twitter, Copy, Check  , Facebook} from 'lucide-react';
+import { Mail, MapPin, Phone, Github, Linkedin, Twitter, Copy, Check, Facebook, MessageCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
 const contactInfo = [
@@ -23,6 +23,7 @@ const socialLinks = [
   { icon: Github, href: 'https://github.com/hammadalla', label: 'GitHub' },
   { icon: Linkedin, href: 'https://www.linkedin.com/in/hammad-alaa-elden/', label: 'LinkedIn' },
   { icon: Facebook, href: 'https://www.facebook.com/hammadalaa.hammad', label: 'Facebook' },
+  { icon: MessageCircle, href: 'https://wa.me/201122340835', label: 'WhatsApp' },
 ];
 
 const ContactSection = () => {

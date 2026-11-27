@@ -9,6 +9,7 @@ import froza from '../assets/froza.png'
 import tqf from '../assets/tqf.png'
 import lemon from '../assets/lemon.png'
 import sp from '../assets/sp.png'
+import gawazy from '../assets/gawazy.png'
 
 interface Project {
   id: number;
@@ -40,7 +41,7 @@ const projects: Project[] = [
   },
   {
     id: 2,
-    title: 'iwgt',
+    title: 'IWGT',
     description: 'IDEA WEB GLOBAL TECHNOLOGY L.L.C is a specialized company in website design, development',
     longDescription:
       'IDEA WEB GLOBAL TECHNOLOGY L.L.C is a specialized company in website design, development, and digital technology services based in Dubai, UAE. The company has been operating in this industry for over 10 years.',
@@ -57,7 +58,7 @@ const projects: Project[] = [
     title: 'Easy Swimming',
     description: 'A modern, responsive website for a swimming academy, built with React and Vite',
     longDescription:
-      'A modern, responsive website for a swimming academy, built with React and Vite. It features smooth animations, a clean layout, and clear .sections for services, programs, testimonials, andcontact. Designed to inform, engage, and convert visitors into clients',
+      'A modern, responsive website for a swimming academy, built with React and Vite. It features smooth animations, a clean layout, and clear sections for services, programs, testimonials, and contact. Designed to inform, engage, and convert visitors into clients',
     image: easyswimm,
     tags: ['React', 'Vite', 'CSS', 'Responsive UI', 'Animations'],
     category: 'frontend',
@@ -82,7 +83,7 @@ const projects: Project[] = [
   },
   {
     id: 5,
-    title: 'Thequality Food',
+    title: 'The Quality Food',
     description: 'The Quality Food Company stands as one of the largest and most trusted names in processing, operating with state-of-the-art German machinery and authentic German recipes.',
     longDescription: 'The Quality Food Company stands as one of the largest and most trusted names in meat processing,operating with state-of-the-art German machinery and authentic German recipes. Their commitment to excellence is backed by highly trained food manufacturing experts and adherence to the strictest quality standards.',
     image: tqf,
@@ -95,7 +96,7 @@ const projects: Project[] = [
   },
   {
     id: 6,
-    title: 'Special makers',
+    title: 'Special Makers',
     description: ' Developed the frontend for Special Makers, a Dubai-based luxury interior design and fit-out company. ',
     longDescription:
       'Developed the frontend for Special Makers, a Dubai-based luxury interior design and fit-out company. ',
@@ -103,13 +104,13 @@ const projects: Project[] = [
     tags: ['Html', 'Bootstrap', 'CSS', 'js', 'Responsive UI'],
     category: 'frontend',
     type: 'web',
-    github: 'https://specialmakers.ae/',
+    github: '',
     demo: 'https://specialmakers.ae/',
     Live:true,
   },
   {
-    id: 6,
-    title: 'Lemon byte',
+    id: 7,
+    title: 'Lemon Byte',
     description: 'Lemon Byte is a dynamic digital marketing agency founded in 2018, specializing in transforming businesses through innovative marketing strategies and creative excellence.',
     longDescription:
       'Lemon Byte is a dynamic digital marketing agency founded in 2018, specializing in transforming businesses through innovative marketing strategies and creative excellence.',
@@ -120,6 +121,20 @@ const projects: Project[] = [
     github: 'https://github.com/hammadalla/Lemon-Byte-',
     demo: 'https://lemon-byte.vercel.app/',
     Live: false,
+  },
+  {
+    id: 8,
+    title: 'Gawazy',
+    description: 'Front-end for the Gawazy wedding planning platform, built with React.js',
+    longDescription:
+      'Built the responsive UI of the Gawazy wedding planning platform using React.js and modern JavaScript. Converted Figma designs into pixel-perfect interfaces, developed reusable components, and integrated dynamic content via REST APIs.',
+    image: gawazy,
+    tags: ['React', 'JavaScript', 'REST APIs', 'Responsive UI'],
+    category: 'frontend',
+    type: 'web',
+    github: 'https://github.com/hammadalla',
+    demo: 'https://mount-wolf.com/apps/gawazy/',
+    Live: true,
   },
 ];
 

@@ -5,7 +5,7 @@ import about from '@/assets/Whisk_5d3550d63c038c7b85e49856e315dcd1dr.png';
 
 const stats = [
   { icon: Code2, label: 'Projects Completed', value: '20+' },
-  { icon: Users, label: 'Happy Clients', value: '20+' },
+  { icon: Zap, label: 'Technologies', value: '10+' },
   { icon: Award, label: 'Years Experience', value: '2+' },
 ];
 

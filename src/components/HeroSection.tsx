@@ -122,8 +122,8 @@ const HeroSection = () => {
               </motion.a>
 
               <motion.a
-                href="/Hammad Alaa CV.pdf"
-                download="/Hammad Alaa CV.pdf"
+                href="/Hammad-Alaa-CV.pdf"
+                download="Hammad-Alaa-CV.pdf"
                 target='_blank'
                 className="group flex items-center gap-2 px-8 py-4 rounded-full glass-card border border-primary/30 text-foreground font-semibold text-lg hover:border-primary transition-all duration-300 cursor-pointer"
                 whileHover={{ scale: 1.05 }}
