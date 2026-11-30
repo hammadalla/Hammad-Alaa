@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Mail, MapPin, Phone, Github, Linkedin, Twitter, Copy, Check, Facebook, MessageCircle } from 'lucide-react';
+import { Mail, MapPin, Phone, Github, Linkedin, Twitter, Copy, Check, Facebook, MessageCircle, Send, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+
+const WEB3FORMS_ACCESS_KEY = 'b36c7be5-8ddd-4f33-95bc-a0b254cf2eae';
 
 const contactInfo = [
   {
@@ -33,6 +35,38 @@ const ContactSection = () => {
   });
 
   const [copiedValue, setCopiedValue] = useState<string | null>(null);
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [isSending, setIsSending] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSending(true);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Portfolio contact from ${formData.name}`,
+          from_name: 'Hammad Alaa Portfolio',
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        toast.success("Message sent! I'll get back to you soon.");
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        toast.error('Something went wrong. Please try again or email me directly.');
+      }
+    } catch {
+      toast.error('Network error. Please try again or email me directly.');
+    } finally {
+      setIsSending(false);
+    }
+  };
 
   const handleCopy = async (value: string) => {
     await navigator.clipboard.writeText(value);
@@ -125,6 +159,70 @@ const ContactSection = () => {
                 </div>
               </motion.div>
             ))}
+          </motion.div>
+
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="relative p-8 rounded-2xl glass-card border border-border/50 mb-12"
+          >
+            <h4 className="font-display text-lg font-semibold mb-6 text-center">
+              Send me a message
+            </h4>
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid md:grid-cols-2 gap-5">
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Your name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all duration-300"
+                />
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="Your email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all duration-300"
+                />
+              </div>
+              <textarea
+                name="message"
+                required
+                rows={5}
+                placeholder="Your message"
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-muted/50 border border-border/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all duration-300 resize-none"
+              />
+              <div className="text-center">
+                <motion.button
+                  type="submit"
+                  disabled={isSending}
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-primary-foreground font-semibold text-lg hover:opacity-90 transition-all duration-300 disabled:opacity-60"
+                  whileHover={{ scale: isSending ? 1 : 1.05 }}
+                  whileTap={{ scale: isSending ? 1 : 0.95 }}
+                >
+                  {isSending ? (
+                    <>
+                      <Loader2 size={20} className="animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send size={20} />
+                      Send Message
+                    </>
+                  )}
+                </motion.button>
+              </div>
+            </form>
           </motion.div>
 
           {/* Social Links */}
