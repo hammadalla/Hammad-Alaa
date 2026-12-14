@@ -1,0 +1,100 @@
+/* DIRECTION B — paper editorial. Light page, serif headline, blue accent. */
+:root {
+  --bg: #f3f0e9;
+  --bg-2: #eae6dd;
+  --frame-inset: rgba(255, 255, 255, 0.7);
+  --frame-shadow: 0 30px 60px -40px rgba(20, 19, 16, 0.35);
+  --grain-opacity: 0.05;
+
+  --ink: #141310;
+  --ink-soft: #3b382f;
+  --ink-lede: #3b382f;
+  --muted: #6e6a61;
+  --dim: #6e6a61;
+  --client: #3b382f;
+  --separator: rgba(20, 19, 16, 0.4);
+
+  --line: rgba(20, 19, 16, 0.16);
+  --line-soft: rgba(20, 19, 16, 0.1);
+  --line-strong: rgba(20, 19, 16, 0.42);
+  --wash: rgba(20, 19, 16, 0.05);
+  --wash-strong: rgba(20, 19, 16, 0.1);
+  --topbar-bg: rgba(243, 240, 233, 0.84);
+
+  --accent: #2547e8;
+  --accent-line: rgba(37, 71, 232, 0.6);
+  --accent-glow: rgba(37, 71, 232, 0.14);
+
+  --skeleton: rgba(20, 19, 16, 0.07);
+  --skeleton-shine: rgba(20, 19, 16, 0.13);
+
+  --scene-glow: rgba(37, 71, 232, 0.12);
+  --scene-fallback-core: rgba(37, 71, 232, 0.3);
+  --scene-fallback-mid: rgba(120, 118, 110, 0.25);
+  --scene-plate-1: #efece4;
+  --scene-plate-2: #ded9cf;
+  --scene-plate-3: #c9c3b7;
+
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-h1: "Newsreader", Georgia, serif;
+  --font-em: "Newsreader", Georgia, serif;
+  --h1-weight: 400;
+
+  --fs-h1: clamp(44px, 5.3vw, 74px);
+  --fs-h2: 32px;
+  --fs-h3: 22px;
+  --fs-card-line: 15.5px;
+  --fs-body: 16px;
+  --fs-card-text: 14.5px;
+  --fs-label: 10px;
+  --fs-meta: 13px;
+  --lh-h1: 1;
+  --track-h1: -0.022em;
+  --track-h2: -0.02em;
+  --track-label: 0.16em;
+  --track-stack: 0.16em;
+
+  --pad: 64px;
+  --radius-frame: 0px;
+  --radius-btn: 0px;
+  --radius-pill: 0px;
+  --radius-skel: 0px;
+  --shot-aspect: 16 / 7;
+  --topbar-h: 76px;
+  --section-gap: 110px;
+  --card-gap: 56px;
+  --card-stack: 88px;
+
+  --btn-bg: #141310;
+  --btn-ink: #f3f0e9;
+  --btn-bg-hover: #2547e8;
+
+  --dur: 400ms;
+  --dur-fast: 240ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-gsap: expo.out;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --pad: 32px;
+    --card-gap: 28px;
+    --card-stack: 72px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --pad: 20px;
+    --topbar-h: 64px;
+    --section-gap: 80px;
+    --fs-h1: clamp(38px, 9vw, 46px);
+    --fs-h2: 26px;
+    --fs-body: 15px;
+    --fs-label: 9.5px;
+    --track-label: 0.12em;
+    --track-stack: 0.12em;
+  }
+}

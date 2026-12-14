@@ -1,0 +1,102 @@
+/* DIRECTION C — kinetic. Near-black, condensed uppercase display, lime accent. */
+:root {
+  --bg: #07070a;
+  --bg-2: #0b0b0e;
+  --frame-inset: rgba(255, 255, 255, 0.06);
+  --frame-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.95);
+  --grain-opacity: 0.03;
+
+  --ink: #ffffff;
+  --ink-soft: #d8d8de;
+  --ink-lede: #b9b9c2;
+  --muted: #8a8a93;
+  --dim: #8a8a93;
+  --client: #8a8a93;
+  --separator: rgba(255, 255, 255, 0.25);
+
+  --line: rgba(255, 255, 255, 0.13);
+  --line-soft: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.38);
+  --wash: rgba(255, 255, 255, 0.05);
+  --wash-strong: rgba(255, 255, 255, 0.12);
+  --topbar-bg: rgba(7, 7, 10, 0.75);
+
+  --accent: #c8ff3d;
+  --accent-line: rgba(200, 255, 61, 0.6);
+  --accent-glow: rgba(200, 255, 61, 0.18);
+
+  --skeleton: rgba(255, 255, 255, 0.07);
+  --skeleton-shine: rgba(255, 255, 255, 0.13);
+
+  --scene-glow: rgba(200, 255, 61, 0.16);
+  --scene-fallback-core: rgba(200, 255, 61, 0.42);
+  --scene-fallback-mid: rgba(90, 110, 40, 0.18);
+  --scene-plate-1: #17171c;
+  --scene-plate-2: #101014;
+  --scene-plate-3: #0a0a0d;
+
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-h1: "Anton", "Haettenschweiler", Impact, sans-serif;
+  --font-em: "Anton", "Haettenschweiler", Impact, sans-serif;
+  --h1-weight: 400;
+  --h1-transform: uppercase;
+  --em-style: normal;
+
+  --fs-h1: clamp(56px, 8.6vw, 118px);
+  --fs-h2: 34px;
+  --fs-h3: 22px;
+  --fs-card-line: 15.5px;
+  --fs-body: 15px;
+  --fs-card-text: 14.5px;
+  --fs-label: 10px;
+  --fs-meta: 13px;
+  --lh-h1: 0.84;
+  --track-h1: 0.005em;
+  --track-h2: -0.02em;
+  --track-label: 0.18em;
+  --track-stack: 0.16em;
+
+  --pad: 56px;
+  --radius-frame: 0px;
+  --radius-btn: 2px;
+  --radius-pill: 2px;
+  --radius-skel: 2px;
+  --shot-aspect: 16 / 6.4;
+  --topbar-h: 72px;
+  --section-gap: 110px;
+  --card-gap: 48px;
+  --card-stack: 88px;
+
+  --btn-bg: #c8ff3d;
+  --btn-ink: #07070a;
+  --btn-bg-hover: #d8ff6b;
+
+  --dur: 400ms;
+  --dur-fast: 240ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-gsap: expo.out;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --pad: 32px;
+    --card-gap: 28px;
+    --card-stack: 72px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --pad: 20px;
+    --topbar-h: 64px;
+    --section-gap: 80px;
+    --fs-h1: clamp(44px, 13vw, 64px);
+    --fs-h2: 27px;
+    --fs-body: 15px;
+    --fs-label: 9.5px;
+    --track-label: 0.12em;
+    --track-stack: 0.12em;
+  }
+}

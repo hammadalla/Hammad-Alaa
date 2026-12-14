@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hammad Alaa — Front-end developer &amp; web designer</title>
+    <meta
+      name="description"
+      content="Hammad Alaa, front-end developer and web designer in 6th of October, Egypt. Figma to a production build in React and TypeScript, holding its shape on every screen."
+    />
+    <meta name="theme-color" content="#0A0A0B" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hammad Alaa — Front-end developer &amp; web designer" />
+    <meta
+      property="og:description"
+      content="I design the interface. Then I build it. Selected client and product work in React and TypeScript."
+    />
+    <link rel="preload" href="/fonts/f04.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/f06.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/f12.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!--THEME_ICONS_START-->
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <!--THEME_ICONS_END-->
+    <!--THEME_FONTS_START-->
+
+    <!--THEME_FONTS_END-->
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style>
+      /* Boot screen. Part of the visual layer: colours come from theme.css,
+         with the v1 values as fallbacks so the first paint never flashes white. */
+      html {
+        background: var(--bg, #0a0a0b);
+      }
+      body {
+        margin: 0;
+        background: var(--bg, #0a0a0b);
+        color: var(--ink, #f4f1ea);
+      }
+      .boot {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: var(--bg, #0a0a0b);
+        display: flex;
+        align-items: flex-end;
+        transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .boot__in {
+        width: 100%;
+        padding: 0 64px 34px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 24px;
+        font-family: var(--font-sans, "Instrument Sans", system-ui, sans-serif);
+      }
+      .boot__mark {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink, #f4f1ea);
+      }
+      .boot__label {
+        font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+        font-size: 10.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted, #928d84);
+      }
+      .boot__bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: var(--line, rgba(244, 241, 234, 0.1));
+      }
+      .boot__barfill {
+        display: block;
+        height: 100%;
+        background: var(--ink, #f4f1ea);
+        transform: scaleX(0);
+        transform-origin: left center;
+        animation: bootfill 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      .boot.is-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      @keyframes bootfill {
+        to {
+          transform: scaleX(1);
+        }
+      }
+      @media (max-width: 720px) {
+        .boot__in {
+          padding: 0 20px 26px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot__barfill {
+          animation: none;
+          transform: scaleX(1);
+        }
+        .boot {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <style>
+        .boot {
+          display: none;
+        }
+        .nojs {
+          padding: 24px 64px;
+          font-family: system-ui, sans-serif;
+          color: #f4f1ea;
+        }
+      </style>
+      <p class="nojs">
+        This page needs JavaScript. Email
+        <a href="mailto:eng.hammadalaa@gmail.com">eng.hammadalaa@gmail.com</a> instead.
+      </p>
+    </noscript>
+    <div class="boot" id="boot" role="status" aria-live="polite">
+      <div class="boot__in">
+        <span class="boot__mark">Hammad Alaa</span>
+        <span class="boot__label">Loading</span>
+      </div>
+      <span class="boot__bar" aria-hidden="true"><span class="boot__barfill"></span></span>
+    </div>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var boot = document.getElementById('boot');
+        var start = Date.now();
+        var MIN = 380;
+        var MAX = 1200;
+        var done = false;
+        var timer = null;
+        function hide() {
+          if (done) return;
+          done = true;
+          if (timer) clearTimeout(timer);
+          document.documentElement.classList.add('is-ready');
+          if (boot && boot.parentNode) {
+            boot.classList.add('is-done');
+            // Announce only once the overlay is out of the way, so nothing heavy
+            // (three.js, GSAP) can stall the fade-out itself.
+            window.setTimeout(function () {
+              if (boot.parentNode) boot.parentNode.removeChild(boot);
+              document.dispatchEvent(new Event('portfolio:boot-done'));
+            }, 440);
+          } else {
+            document.dispatchEvent(new Event('portfolio:boot-done'));
+          }
+        }
+        function request() {
+          if (done || timer) return;
+          timer = window.setTimeout(hide, Math.max(0, MIN - (Date.now() - start)));
+        }
+        window.__portfolioBootReady = request;
+        window.setTimeout(hide, MAX);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(request, request);
+        } else {
+          request();
+        }
+        window.addEventListener('load', request, { once: true });
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

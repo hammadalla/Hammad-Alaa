@@ -1,0 +1,106 @@
+/* =========================================================================
+   VISUAL LAYER — the only file that decides how the site looks.
+   Design direction v1 (design-direction.md): editorial dark, warm.
+   Swap this file (plus src/theme/scene.ts for the 3D palette) and the site
+   changes direction. Layout in global.css reads these tokens only.
+   ========================================================================= */
+
+:root {
+  /* surfaces */
+  --bg: #0a0a0b;
+  --bg-2: #0e0e10;
+  --frame-inset: rgba(255, 255, 255, 0.05);
+  --frame-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+  --grain-opacity: 0.035;
+
+  /* type colour */
+  --ink: #f4f1ea;
+  --ink-soft: #cbc5ba;
+  --ink-lede: #b6b0a6;
+  --muted: #928d84;
+  --dim: #827d73;
+  --client: #8f8a82;
+  --separator: #3a3733;
+
+  /* hairlines and washes */
+  --line: rgba(244, 241, 234, 0.1);
+  --line-soft: rgba(244, 241, 234, 0.06);
+  --line-strong: rgba(244, 241, 234, 0.28);
+  --wash: rgba(244, 241, 234, 0.04);
+  --wash-strong: rgba(244, 241, 234, 0.12);
+  --topbar-bg: rgba(10, 10, 11, 0.72);
+
+  /* accent: status dot, the live-site underline, link hover. Three places, no more. */
+  --accent: #d2603a;
+  --accent-line: rgba(210, 96, 58, 0.55);
+  --accent-glow: rgba(210, 96, 58, 0.14);
+
+  /* skeleton loading state */
+  --skeleton: rgba(244, 241, 234, 0.055);
+  --skeleton-shine: rgba(244, 241, 234, 0.07);
+
+  /* 3D fallback, used when WebGL is unavailable */
+  --scene-glow: rgba(210, 96, 58, 0.16);
+  --scene-fallback-core: rgba(210, 96, 58, 0.5);
+  --scene-fallback-mid: rgba(120, 60, 40, 0.12);
+  --scene-plate-1: #2a2a30;
+  --scene-plate-2: #17171a;
+  --scene-plate-3: #0f0f11;
+
+  /* type */
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --fs-h1: clamp(42px, 6.1vw, 88px);
+  --fs-h2: 34px;
+  --fs-h3: 22px;
+  --fs-card-line: 15.5px;
+  --fs-body: 16.5px;
+  --fs-card-text: 14.5px;
+  --fs-label: 10.5px;
+  --fs-meta: 13px;
+  --lh-h1: 0.94;
+  --track-h1: -0.038em;
+  --track-h2: -0.028em;
+  --track-label: 0.18em;
+  --track-stack: 0.16em;
+
+  /* grid and rhythm */
+  --pad: 64px;
+  --radius-frame: 8px;
+  --radius-pill: 999px;
+  --radius-skel: 3px;
+  --topbar-h: 76px;
+  --section-gap: 120px;
+  --card-gap: 56px;
+  --card-stack: 96px;
+
+  /* motion: one feel, 400ms, no bounce */
+  --dur: 400ms;
+  --dur-fast: 240ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-gsap: expo.out;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --pad: 32px;
+    --card-gap: 28px;
+    --card-stack: 72px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --pad: 20px;
+    --topbar-h: 64px;
+    --section-gap: 80px;
+    --fs-h1: clamp(38px, 10.5vw, 52px);
+    --fs-h2: 27px;
+    --fs-body: 15px;
+    --fs-label: 9.5px;
+    --track-label: 0.12em;
+    --track-stack: 0.12em;
+  }
+}
