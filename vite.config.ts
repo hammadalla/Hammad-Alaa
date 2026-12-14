@@ -1,18 +1,15 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
-import path from "path";
-import { componentTagger } from "lovable-tagger";
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  server: {
-    host: "::",
-    port: 8080,
+// Relative base so the same build works at a GitHub Pages project path
+// (/<repo>/) and at a domain root. Nothing is fetched from an absolute origin.
+export default defineConfig({
+  base: './',
+  plugins: [react()],
+  build: {
+    target: 'es2020',
+    assetsInlineLimit: 1024,
+    cssCodeSplit: false,
+    reportCompressedSize: true,
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
-}));
+});
