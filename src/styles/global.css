@@ -2013,3 +2013,91 @@ html.nav-open .wa {
     align-self: center;
   }
 }
+
+/* ---------- scroll-driven laptop ---------- */
+.laptop-stage {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 26px;
+}
+
+.laptop--xl {
+  width: min(920px, 100%);
+  margin: 0;
+  perspective: 1500px;
+}
+
+.laptop__lid {
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  padding: 12px 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px 12px 3px 3px;
+  background: linear-gradient(180deg, #17161a, var(--bg-2));
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+}
+
+.laptop__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  background: #060606;
+}
+
+.laptop__long {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  will-change: transform;
+}
+
+.laptop__glow {
+  position: absolute;
+  inset: 0;
+  background: #060606;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.laptop__base {
+  position: relative;
+  width: 100%;
+  height: 13px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, var(--line-strong), var(--bg-2));
+}
+
+.laptop__base span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 4px;
+  border-radius: 0 0 6px 6px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.laptop--xl .frame__caption {
+  margin-top: 10px;
+}
+
+@media (min-width: 900px) {
+  .laptop-stage {
+    min-height: 100vh;
+    align-items: center;
+    padding: 0;
+  }
+}
+
+/* ---------- scroll-driven text fill ---------- */
+.fill__w {
+  /* The finished state is the default, so the text is legible with no JS. */
+  color: var(--ink-lede);
+}

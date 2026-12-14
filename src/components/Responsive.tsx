@@ -1,6 +1,7 @@
 import { projects, responsive, responsiveLead } from '../content';
 import { Line } from './Line';
-import { BrowserFrame, LaptopFrame, PhoneFrame } from './Frame';
+import { BrowserFrame, PhoneFrame } from './Frame';
+import { LaptopStage } from './LaptopStage';
 
 /**
  * Real captures of the live sites. The two lead projects get the full set in
@@ -23,20 +24,11 @@ export function Responsive() {
       </div>
       <p className="responsive__sub">{responsive.sub}</p>
 
+      <LaptopStage />
+
       <div className="responsive__grid">
         {lead.map((project) => (
           <figure className="responsive__item responsive__item--lead" key={project.id}>
-            <LaptopFrame label={`${project.name} - 1440`}>
-              <img
-                src={project.image!.src}
-                width={project.image!.width}
-                height={project.image!.height}
-                alt={`${project.name}, captured at 1440 width in a laptop`}
-                loading="lazy"
-                decoding="async"
-                fetchPriority="low"
-              />
-            </LaptopFrame>
             <div className="responsive__pair">
               <BrowserFrame label={project.name}>
                 <img

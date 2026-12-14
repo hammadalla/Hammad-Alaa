@@ -1,4 +1,5 @@
 import { about } from '../content';
+import { FillText } from './FillText';
 import { Line } from './Line';
 
 export function About() {
@@ -22,9 +23,11 @@ export function About() {
         </div>
         <div className="about__text-block">
           {about.paragraphs.map((paragraph) => (
-            <p className="about__text" key={paragraph.slice(0, 24)}>
-              {paragraph}
-            </p>
+            <FillText
+              key={paragraph.slice(0, 24)}
+              className="about__text"
+              text={paragraph}
+            />
           ))}
         </div>
       </div>

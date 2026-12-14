@@ -45,66 +45,71 @@
         inset: 0;
         z-index: 100;
         background: var(--bg, #0a0a0b);
-        display: flex;
-        align-items: flex-end;
+        display: grid;
+        place-items: center;
         transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1);
       }
       .boot__in {
-        width: 100%;
-        padding: 0 64px 34px;
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 24px;
-        font-family: var(--font-sans, "Instrument Sans", system-ui, sans-serif);
+        width: min(520px, calc(100% - 48px));
+        display: grid;
+        justify-items: center;
+        gap: 18px;
+        text-align: center;
       }
       .boot__mark {
-        font-size: 14px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
+        width: 76px;
+        height: 47px;
+        color: var(--accent, #d2603a);
+      }
+      .boot__mark svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .boot__word {
+        font-family: var(--font-sans, "Instrument Sans", system-ui, sans-serif);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
         color: var(--ink, #f4f1ea);
       }
-      .boot__label {
+      .boot__track {
+        position: relative;
+        width: 100%;
+        height: 1px;
+        margin-top: 6px;
+        background: var(--line, rgba(244, 241, 234, 0.1));
+        overflow: hidden;
+      }
+      .boot__barfill {
+        position: absolute;
+        inset: 0;
+        background: var(--accent, #d2603a);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.18s linear;
+      }
+      .boot__row {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
         font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
-        font-size: 10.5px;
+        font-size: 9.5px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
         color: var(--muted, #928d84);
       }
-      .boot__bar {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 1px;
-        background: var(--line, rgba(244, 241, 234, 0.1));
-      }
-      .boot__barfill {
-        display: block;
-        height: 100%;
-        background: var(--ink, #f4f1ea);
-        transform: scaleX(0);
-        transform-origin: left center;
-        animation: bootfill 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      .boot__count {
+        color: var(--accent, #d2603a);
+        font-variant-numeric: tabular-nums;
       }
       .boot.is-done {
         opacity: 0;
         pointer-events: none;
       }
-      @keyframes bootfill {
-        to {
-          transform: scaleX(1);
-        }
-      }
-      @media (max-width: 720px) {
-        .boot__in {
-          padding: 0 20px 26px;
-        }
-      }
       @media (prefers-reduced-motion: reduce) {
         .boot__barfill {
-          animation: none;
-          transform: scaleX(1);
+          transition: none;
         }
         .boot {
           transition: none;
@@ -131,29 +136,52 @@
     </noscript>
     <div class="boot" id="boot" role="status" aria-live="polite">
       <div class="boot__in">
-        <span class="boot__mark">Hammad Alaa</span>
-        <span class="boot__label">Loading</span>
+        <span class="boot__mark" aria-hidden="true">
+          <svg viewBox="0 0 76 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 45V2h11v17h15V2h11v43H28V30H13v15H2Z" fill="currentColor" />
+            <path d="M47 45 63 2h12L59 45H47Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="boot__word">Hammad Alaa</span>
+        <div class="boot__row">
+          <span>Loading</span>
+          <span class="boot__count" id="boot-count">0%</span>
+        </div>
+        <span class="boot__track" aria-hidden="true"><span class="boot__barfill" id="boot-bar"></span></span>
       </div>
-      <span class="boot__bar" aria-hidden="true"><span class="boot__barfill"></span></span>
     </div>
     <div id="root"></div>
     <script>
       (function () {
         var boot = document.getElementById('boot');
+        var bar = document.getElementById('boot-bar');
+        var count = document.getElementById('boot-count');
         var start = Date.now();
-        var MIN = 380;
+        var MIN = 340;
         var MAX = 1200;
         var done = false;
         var timer = null;
+        var parts = { fonts: 0, load: 0, app: 0 };
+        var weights = { fonts: 0.45, load: 0.4, app: 0.15 };
+
+        function progress() {
+          var p = 0;
+          for (var k in weights) p += weights[k] * parts[k];
+          var shown = Math.max(0, Math.min(1, p));
+          if (bar) bar.style.transform = 'scaleX(' + shown.toFixed(3) + ')';
+          if (count) count.textContent = Math.round(shown * 100) + '%';
+          return shown;
+        }
+
         function hide() {
           if (done) return;
           done = true;
           if (timer) clearTimeout(timer);
+          parts.fonts = 1; parts.load = 1; parts.app = 1;
+          progress();
           document.documentElement.classList.add('is-ready');
           if (boot && boot.parentNode) {
             boot.classList.add('is-done');
-            // Announce only once the overlay is out of the way, so nothing heavy
-            // (three.js, GSAP) can stall the fade-out itself.
             window.setTimeout(function () {
               if (boot.parentNode) boot.parentNode.removeChild(boot);
               document.dispatchEvent(new Event('portfolio:boot-done'));
@@ -162,18 +190,31 @@
             document.dispatchEvent(new Event('portfolio:boot-done'));
           }
         }
-        function request() {
-          if (done || timer) return;
+
+        function maybeHide() {
+          if (done) return;
+          if (progress() < 0.999) return;
+          if (timer) clearTimeout(timer);
           timer = window.setTimeout(hide, Math.max(0, MIN - (Date.now() - start)));
         }
-        window.__portfolioBootReady = request;
-        window.setTimeout(hide, MAX);
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(request, request);
-        } else {
-          request();
+
+        function set(part) {
+          if (done || parts[part]) return;
+          parts[part] = 1;
+          maybeHide();
         }
-        window.addEventListener('load', request, { once: true });
+
+        window.__portfolioBootReady = function () { set('app'); };
+        progress();
+        window.setTimeout(hide, MAX);
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { set('fonts'); }, function () { set('fonts'); });
+        } else {
+          set('fonts');
+        }
+        if (document.readyState === 'complete') set('load');
+        else window.addEventListener('load', function () { set('load'); }, { once: true });
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>
