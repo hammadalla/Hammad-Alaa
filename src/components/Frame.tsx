@@ -15,6 +15,21 @@ export function BrowserFrame({ children, label }: { children: ReactNode; label: 
   );
 }
 
+/** A CSS laptop: a lid with a thin bezel and a base wider than the lid. */
+export function LaptopFrame({ children, label }: { children: ReactNode; label: string }) {
+  return (
+    <div className="frame frame--laptop">
+      <div className="frame__lid">
+        <div className="frame__screen">{children}</div>
+      </div>
+      <div className="frame__base" aria-hidden="true">
+        <span />
+      </div>
+      <p className="frame__caption label label--dim">{label}</p>
+    </div>
+  );
+}
+
 /** A CSS phone: rounded shell, notch, then the capture. */
 export function PhoneFrame({ children, label }: { children: ReactNode; label: string }) {
   return (

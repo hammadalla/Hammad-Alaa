@@ -18,18 +18,22 @@ export function Work() {
         <ProjectCard key={project.id} project={project as FeaturedProject} />
       ))}
 
-      <div className="section-head section-head--sub">
-        <h2 className="label" id="more-work-title">
-          <Line>More projects</Line>
-        </h2>
-        <p className="label label--dim">The rest of the list</p>
-      </div>
+      {listedProjects.length ? (
+        <>
+          <div className="section-head section-head--sub">
+            <h2 className="label" id="more-work-title">
+              <Line>More projects</Line>
+            </h2>
+            <p className="label label--dim">The rest of the list</p>
+          </div>
 
-      <ul className="rows" aria-labelledby="more-work-title">
-        {listedProjects.map((project) => (
-          <ProjectRow key={project.id} project={project} />
-        ))}
-      </ul>
+          <ul className="rows" aria-labelledby="more-work-title">
+            {listedProjects.map((project) => (
+              <ProjectRow key={project.id} project={project} />
+            ))}
+          </ul>
+        </>
+      ) : null}
 
       <div className="section-head section-head--sub">
         <h2 className="label" id="practice-title">

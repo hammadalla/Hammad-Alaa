@@ -20,6 +20,9 @@ export function Hero() {
           </h1>
 
           <p className="hero__role">{hero.role}</p>
+          <p className="hero__years">
+            <span className="hero__years-num">{hero.years.value}</span> {hero.years.text}
+          </p>
           <p className="lede">{hero.lede}</p>
 
           <div className="cta-row">

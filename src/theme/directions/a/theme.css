@@ -33,6 +33,7 @@
   /* accent: status dot, the live-site underline, link hover. Three places, no more. */
   --accent: #d2603a;
   --accent-line: rgba(210, 96, 58, 0.55);
+  --accent-line-soft: rgba(210, 96, 58, 0.2);
   --accent-glow: rgba(210, 96, 58, 0.14);
 
   /* skeleton loading state */

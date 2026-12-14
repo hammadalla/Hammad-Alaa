@@ -1,5 +1,6 @@
 import type { Project } from '../content';
 import { Line } from './Line';
+import { Shot } from './Shot';
 
 /** A project from the old site's list that has no screenshot of its own. */
 export function ProjectRow({ project }: { project: Project }) {
@@ -10,12 +11,19 @@ export function ProjectRow({ project }: { project: Project }) {
         <Line>{project.name}</Line>
       </h3>
       <div className="row__body">
-        <p className="row__line">{project.line}</p>
-        <ul className="tags">
-          {project.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+        {project.image ? (
+          <div className="row__shot">
+            <Shot {...project.image} />
+          </div>
+        ) : null}
+        <div className="row__text">
+          <p className="row__line">{project.line}</p>
+          <ul className="tags">
+            {project.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="row__end">
         {project.href ? (

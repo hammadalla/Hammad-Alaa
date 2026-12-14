@@ -99,7 +99,7 @@ dd {
   font-weight: 400;
   letter-spacing: var(--track-label);
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
   margin: 0;
 }
 
@@ -214,7 +214,7 @@ dd {
   font-size: var(--fs-label);
   letter-spacing: var(--track-stack);
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .dot {
@@ -376,7 +376,7 @@ h1 em {
   font-size: var(--fs-label);
   letter-spacing: var(--track-stack);
   text-transform: uppercase;
-  color: var(--dim);
+  color: var(--accent);
   white-space: nowrap;
 }
 
@@ -901,6 +901,25 @@ h1 em {
   line-height: 1.2;
 }
 
+.row__body {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.row__shot {
+  flex: 0 0 auto;
+  width: clamp(130px, 15vw, 190px);
+}
+
+.row__shot .shot {
+  border: 1px solid var(--line-soft);
+}
+
+.row__text {
+  min-width: 0;
+}
+
 .row__line {
   margin: 0;
   font-size: var(--fs-card-line);
@@ -1188,6 +1207,7 @@ h1 em {
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1;
+  color: var(--accent);
 }
 
 .contact__sub {
@@ -1405,11 +1425,23 @@ h1 em {
 }
 
 .sheet__links a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
   padding: 14px 0;
   font-size: 22px;
   letter-spacing: -0.02em;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--accent-line-soft);
   color: var(--ink-soft);
+}
+
+.sheet__num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  flex: none;
+  min-width: 1.8em;
 }
 
 .sheet__links a.is-active {
@@ -1844,4 +1876,140 @@ html.nav-open .wa {
 
 .phone-strip .frame--phone {
   width: 148px;
+}
+
+/* ---------- hero: years of experience ---------- */
+.hero__years {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero__years-num {
+  color: var(--accent);
+}
+
+/* ---------- languages and tools ---------- */
+.tools__head {
+  margin-top: 26px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn, 2px);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--bg-2);
+}
+
+.tool__icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--accent);
+  fill: currentColor;
+}
+
+@media (max-width: 720px) {
+  .row__body {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .row__shot {
+    width: 100%;
+  }
+
+  .tool {
+    font-size: 9.5px;
+    padding: 6px 9px;
+  }
+}
+
+/* ---------- laptop frame ---------- */
+.frame--laptop {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.frame__lid {
+  width: 96%;
+  padding: 9px 9px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px 10px 2px 2px;
+  background: linear-gradient(180deg, #17161a, var(--bg-2));
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.frame__lid .frame__screen {
+  aspect-ratio: 16 / 10;
+  border-radius: 2px;
+  border: 1px solid var(--line-soft);
+}
+
+.frame__base {
+  position: relative;
+  width: 100%;
+  height: 11px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, var(--line-strong), var(--bg-2));
+}
+
+.frame__base span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 78px;
+  height: 4px;
+  border-radius: 0 0 5px 5px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.responsive__item--lead {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.responsive__pair {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+@media (max-width: 720px) {
+  .responsive__pair {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .responsive__pair .frame--phone {
+    align-self: center;
+  }
 }

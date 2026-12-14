@@ -127,7 +127,7 @@ export function MobileNav() {
             </button>
           </div>
           <nav className="sheet__links" aria-label="Sections">
-            {nav.map((item) => (
+            {nav.map((item, index) => (
               <a
                 key={item.label}
                 href={item.href}
@@ -135,7 +135,10 @@ export function MobileNav() {
                 aria-current={active === item.href ? 'true' : undefined}
                 onClick={() => setOpen(false)}
               >
-                {item.label}
+                <span className="sheet__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span>{item.label}</span>
               </a>
             ))}
           </nav>

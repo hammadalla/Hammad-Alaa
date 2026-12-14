@@ -12,6 +12,12 @@ import phoneTqf from './assets/phone/the-quality-food.jpg';
 import phoneEasySwimming from './assets/phone/easy-swimming.jpg';
 import phoneForza from './assets/phone/forza.jpg';
 import phoneLemonByte from './assets/phone/lemon-byte.jpg';
+import deskNorica from './assets/img/desk-norica.jpg';
+import deskIwgt from './assets/img/desk-iwgt.jpg';
+import deskEasySwimming from './assets/img/desk-easy-swimming.jpg';
+import deskForza from './assets/img/desk-forza.jpg';
+import deskTqf from './assets/img/desk-the-quality-food.jpg';
+import deskLemonByte from './assets/img/desk-lemon-byte.jpg';
 
 
 /**
@@ -47,6 +53,18 @@ export type Project = {
 const shotSizes =
   '(max-width: 720px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 64px), 54vw';
 
+// Thumbnails in the project rows: a real capture of the live site at 1440px.
+const rowShotSizes = '(max-width: 720px) calc(100vw - 40px), 190px';
+
+const deskShot = (src: string, alt: string): ProjectImage => ({
+  src,
+  srcSet: src,
+  sizes: rowShotSizes,
+  alt,
+  width: 1000,
+  height: 625,
+});
+
 export const projects: Project[] = [
   {
     id: 'norica',
@@ -57,6 +75,7 @@ export const projects: Project[] = [
     line: 'Import & export platform for fresh fruits with a modern UI.',
     tags: ['Html', 'Bootstrap', 'CSS', 'js', 'Responsive UI'],
     href: 'https://noricafood.com/',
+    image: deskShot(deskNorica, 'NoricaFood homepage: fresh produce hero with the shop navigation'),
     repo: 'https://github.com/hammadalla/Norica',
   },
   {
@@ -68,6 +87,7 @@ export const projects: Project[] = [
     line: 'IDEA WEB GLOBAL TECHNOLOGY L.L.C is a specialized company in website design, development.',
     tags: ['Html', 'Bootstrap', 'CSS', 'js', 'Responsive UI'],
     href: 'https://iwgt.ae/',
+    image: deskShot(deskIwgt, 'IWGT homepage: dark hero with the trading headline and the quote panel'),
   },
   {
     id: 'easy-swimming',
@@ -78,6 +98,7 @@ export const projects: Project[] = [
     line: 'A modern, responsive website for a swimming academy, built with React and Vite.',
     tags: ['React', 'Vite', 'CSS', 'Responsive UI', 'Animations'],
     href: 'https://easyswimuae.com/',
+    image: deskShot(deskEasySwimming, 'Easy Swim Academy homepage: underwater hero with the welcome headline'),
     repo: 'https://github.com/hammadalla/Easy-Swimming-Academy',
   },
   {
@@ -89,6 +110,7 @@ export const projects: Project[] = [
     line: 'Forza Football Academy is a responsive landing website built with React and Vite.',
     tags: ['React', 'Vite', 'CSS', 'Responsive UI', 'Animations'],
     href: 'https://forzafcuae.com/',
+    image: deskShot(deskForza, 'Forza Football Club homepage: floodlit pitch with the club crest and headline'),
     repo: 'https://github.com/hammadalla/Froza-Football-Academy',
   },
   {
@@ -100,6 +122,7 @@ export const projects: Project[] = [
     line: 'The Quality Food Company stands as one of the largest and most trusted names in processing, operating with state-of-the-art German machinery and authentic German recipes.',
     tags: ['Html', 'Bootstrap', 'CSS', 'js', 'Responsive UI'],
     href: 'https://www.thequalityfood.com/',
+    image: deskShot(deskTqf, 'The Quality Food homepage: family sharing a table under the brand headline'),
     repo: 'https://github.com/hammadalla/Best-Beef',
   },
   {
@@ -129,6 +152,7 @@ export const projects: Project[] = [
     line: 'Lemon Byte is a dynamic digital marketing agency founded in 2018, specializing in transforming businesses through innovative marketing strategies and creative excellence.',
     tags: ['Html', 'Bootstrap', 'CSS', 'js', 'Responsive UI'],
     href: 'https://lemon-byte.vercel.app/',
+    image: deskShot(deskLemonByte, 'Lemon Byte homepage: team meeting behind the marketing headline'),
   },
   {
     id: 'gawazy',
@@ -185,6 +209,10 @@ export const practiceProjects: Project[] = [
 ];
 
 // The two projects with real screenshots lead the section.
+// The two projects that lead the responsive section with the full frame set
+// (laptop, browser, phone). The rest are shown at phone width in the strip.
+export const responsiveLead = ['special-makers', 'gawazy'];
+
 export const featuredProjects = projects.filter((project) => project.image);
 export const listedProjects = projects.filter((project) => !project.image);
 
@@ -209,6 +237,7 @@ export const hero = {
   lede: 'Crafting beautiful, performant, and user-centric digital experiences with modern technologies and creative solutions.',
   primary: 'View Projects',
   secondary: 'Download CV',
+  years: { value: '2+ years', text: 'of front-end experience' },
   cv: '/Hammad-Alaa-CV.pdf',
 };
 
@@ -317,6 +346,31 @@ export const skills: { group: string; items: string }[] = [
   { group: 'Other', items: 'SEO fundamentals, digital marketing, Microsoft Office' },
 ];
 
+export type Tool = { name: string; icon: string };
+
+/**
+ * The languages and tools the CV lists, with the mark each one ships in
+ * simple-icons (or devicon for the two Adobe products). REST APIs and SEO have
+ * no brand mark, so they are listed by name only rather than given a made-up icon.
+ */
+export const tools: Tool[] = [
+  { name: 'HTML5', icon: 'html5' },
+  { name: 'CSS3', icon: 'css' },
+  { name: 'JavaScript', icon: 'javascript' },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'React', icon: 'react' },
+  { name: 'Redux', icon: 'redux' },
+  { name: 'Sass', icon: 'sass' },
+  { name: 'Bootstrap', icon: 'bootstrap' },
+  { name: 'Git', icon: 'git' },
+  { name: 'GitHub', icon: 'github' },
+  { name: 'Figma', icon: 'figma' },
+  { name: 'Adobe XD', icon: 'xd' },
+  { name: 'Photoshop', icon: 'photoshop' },
+  { name: 'REST APIs', icon: '' },
+  { name: 'SEO', icon: '' },
+];
+
 export const contact = {
   label: 'Get in touch',
   heading: "Let's Work Together",
@@ -371,7 +425,7 @@ export const process = {
 export const responsive = {
   label: 'Responsive',
   heading: 'One build, every screen',
-  sub: 'Checked at 1440, 1024, 768 and 390. Browser frames carry the desktop capture; the phone frames are separate captures of the same live site at 390px wide.',
+  sub: 'Checked at 1440, 1024, 768 and 390. The laptop and the browser frame carry the 1440 capture; the phone frames are separate captures of the same live site at 390px wide.',
 };
 
 /**

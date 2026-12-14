@@ -1,4 +1,5 @@
-import { education, experience, skills, training } from '../content';
+import { education, experience, skills, tools, training } from '../content';
+import { BrandIcon } from './BrandIcon';
 import { Line } from './Line';
 
 export function Experience() {
@@ -80,6 +81,16 @@ export function Skills() {
           </div>
         ))}
       </dl>
+
+      <p className="label label--dim tools__head">Languages &amp; tools</p>
+      <ul className="tools" aria-label="Languages and tools">
+        {tools.map((tool) => (
+          <li key={tool.name} className="tool">
+            {tool.icon ? <BrandIcon name={tool.icon} /> : null}
+            <span>{tool.name}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
