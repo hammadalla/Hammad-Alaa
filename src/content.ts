@@ -84,7 +84,7 @@ export const projects: Project[] = [
     index: '02',
     type: 'Client work',
     name: 'IWGT',
-    line: 'Front-end build for IWGT, a VARA-licensed broker-dealer desk in Dubai. The live site runs a USDT and USDC trading desk, with a quote panel, pricing, settlement and cash-delivery pages, in six languages.',
+    line: 'Front-end build for IWGT, a Dubai-based site for USDT and USDC trading. The work covers the quote panel, pricing, settlement and cash-delivery pages, in six languages.',
     tags: ['Html', 'Bootstrap', 'CSS', 'js', 'Responsive UI'],
     href: 'https://iwgt.ae/',
     image: deskShot(deskIwgt, 'IWGT homepage: dark hero with the trading headline and the quote panel'),
