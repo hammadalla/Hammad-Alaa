@@ -84,7 +84,7 @@ export const projects: Project[] = [
     index: '02',
     type: 'Client work',
     name: 'IWGT',
-    line: 'IDEA WEB GLOBAL TECHNOLOGY L.L.C is a specialized company in website design, development.',
+    line: 'Front-end build for IWGT, a VARA-licensed broker-dealer desk in Dubai. The live site runs a USDT and USDC trading desk, with a quote panel, pricing, settlement and cash-delivery pages, in six languages.',
     tags: ['Html', 'Bootstrap', 'CSS', 'js', 'Responsive UI'],
     href: 'https://iwgt.ae/',
     image: deskShot(deskIwgt, 'IWGT homepage: dark hero with the trading headline and the quote panel'),
