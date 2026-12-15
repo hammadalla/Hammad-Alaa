@@ -203,6 +203,19 @@
   order: 2;
 }
 
+/* The mirrored row keeps a gutter on its outer edge: the laptop steps in from the
+   column edge and the orange pool runs out to meet it, so the frame and its glow
+   have the same room they get on the other side. */
+@media (min-width: 1025px) {
+  .card--flip .mkpair > .mk--laptop {
+    margin-right: 5%;
+  }
+
+  .card--flip .mkpair__shadow {
+    right: 0;
+  }
+}
+
 .card__media:hover .mk--laptop .mk__screen img.is-loaded {
   transform: scale(1.03);
   filter: saturate(1.05);

@@ -203,7 +203,6 @@ export const practiceProjects: Project[] = [
     tags: ['HTML', 'CSS', 'JavaScript', 'API'],
     href: null,
     repo: 'https://github.com/hammadalla/resturant',
-    status: 'No public URL on the CV',
   },
   {
     id: 'pala-store',
@@ -214,7 +213,6 @@ export const practiceProjects: Project[] = [
     tags: ['React', 'API'],
     href: null,
     repo: 'https://github.com/hammadalla/pala-store',
-    status: 'No public URL on the CV',
   },
   {
     id: 'weather-app',
@@ -225,7 +223,6 @@ export const practiceProjects: Project[] = [
     tags: ['JavaScript', 'API'],
     href: null,
     repo: 'https://github.com/hammadalla/weather-js',
-    status: 'No public URL on the CV',
   },
 ];
 

@@ -31,9 +31,9 @@ export function ProjectRow({ project }: { project: Project }) {
             Live <span className="arrow" aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-        ) : (
+        ) : project.status ? (
           <span className="row__status">{project.status}</span>
-        )}
+        ) : null}
         {project.repo ? (
           <a className="textlink textlink--sm" href={project.repo} target="_blank" rel="noopener noreferrer">
             GitHub <span className="arrow" aria-hidden="true">↗</span>
