@@ -1,17 +1,18 @@
 import { projects, responsive, responsiveLead } from '../content';
 import { Line } from './Line';
-import { BrowserFrame, PhoneFrame } from './Frame';
+import { MockupPair } from './Mockup';
 import { LaptopStage } from './LaptopStage';
+import { PhoneReel } from './PhoneReel';
 
 /**
- * Real captures of the live sites. The two lead projects get the full set in
- * order: a laptop carrying the 1440 capture, a browser window, and the phone
- * carrying the 390 capture. The rest are shown at phone width in the strip.
+ * Real captures of the live sites. Under the scroll-driven laptop, the two lead
+ * projects get the full showcase: laptop and phone together, big, with the
+ * accent glow moving behind them. The rest run through the phone reel.
  */
 export function Responsive() {
   const lead = projects.filter((project) => responsiveLead.includes(project.id) && project.image);
   const rest = projects.filter(
-    (project) => project.phone && !responsiveLead.includes(project.id),
+    (project) => project.phoneTall && !responsiveLead.includes(project.id),
   );
 
   return (
@@ -26,67 +27,29 @@ export function Responsive() {
 
       <LaptopStage />
 
-      <div className="responsive__grid">
-        {lead.map((project) => (
-          <figure className="responsive__item responsive__item--lead" key={project.id}>
-            <div className="responsive__pair">
-              <BrowserFrame label={project.name}>
-                <img
-                  src={project.image!.src}
-                  width={project.image!.width}
-                  height={project.image!.height}
-                  alt={`${project.name}, captured at desktop width`}
-                  loading="lazy"
-                  decoding="async"
-                  fetchPriority="low"
-                />
-              </BrowserFrame>
-              {project.phone ? (
-                <PhoneFrame label={project.name}>
-                  <img
-                    src={project.phone}
-                    width={390}
-                    height={844}
-                    alt={`${project.name}, captured at phone width`}
-                    loading="lazy"
-                    decoding="async"
-                    fetchPriority="low"
-                  />
-                </PhoneFrame>
-              ) : null}
-            </div>
-          </figure>
-        ))}
+      <div className="glory">
+        <span className="glory__aura" aria-hidden="true" />
+        <span className="glory__ring" aria-hidden="true" />
+        <span className="glory__sheen" aria-hidden="true" />
+        <div className="glory__inner">
+          {lead.map((project, index) => (
+            <figure
+              className={index % 2 === 1 ? 'glory__item glory__item--flip' : 'glory__item'}
+              key={project.id}
+            >
+              <div className="glory__mock">
+                <MockupPair project={project} flip={index % 2 === 1} stage />
+              </div>
+              <figcaption className="glory__caption">
+                <span className="label">{project.name}</span>
+                <span className="label label--dim">1440 and 390, the same build</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
 
-      {rest.length ? (
-        <>
-          <div className="section-head section-head--sub">
-            <h2 className="label" id="phone-work-title">
-              <Line>Also at phone width</Line>
-            </h2>
-            <p className="label label--dim">Captured at 390</p>
-          </div>
-
-          <ul className="phone-strip" aria-labelledby="phone-work-title">
-            {rest.map((project) => (
-              <li key={project.id}>
-                <PhoneFrame label={project.name}>
-                  <img
-                    src={project.phone}
-                    width={390}
-                    height={844}
-                    alt={`${project.name}, captured at phone width`}
-                    loading="lazy"
-                    decoding="async"
-                    fetchPriority="low"
-                  />
-                </PhoneFrame>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : null}
+      {rest.length ? <PhoneReel projects={rest} /> : null}
     </section>
   );
 }

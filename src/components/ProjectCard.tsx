@@ -1,12 +1,17 @@
 import type { Project, ProjectImage } from '../content';
 import { Line } from './Line';
-import { Shot } from './Shot';
+import { MockupPair } from './Mockup';
 
 export type FeaturedProject = Project & { image: ProjectImage; href: string };
 
-export function ProjectCard({ project }: { project: FeaturedProject }) {
+/**
+ * One project: the laptop and the phone side by side, so the responsive build
+ * is visible in the same glance. `flip` mirrors the row, so each project is the
+ * opposite direction of the one above it.
+ */
+export function ProjectCard({ project, flip = false }: { project: FeaturedProject; flip?: boolean }) {
   return (
-    <article className="card">
+    <article className={flip ? 'card card--flip' : 'card'}>
       <a
         className="card__media"
         href={project.href}
@@ -14,7 +19,7 @@ export function ProjectCard({ project }: { project: FeaturedProject }) {
         rel="noopener noreferrer"
         aria-label={`${project.name}: open the live site in a new tab`}
       >
-        <Shot {...project.image} />
+        <MockupPair project={project} flip={flip} />
       </a>
       <div className="card__body">
         <p className="label">

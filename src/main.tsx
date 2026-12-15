@@ -4,6 +4,7 @@ import { App } from './App';
 import 'lenis/dist/lenis.css';
 import './theme/active/theme.css';
 import './styles/global.css';
+import './styles/v3.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Root container missing');

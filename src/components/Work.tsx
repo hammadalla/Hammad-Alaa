@@ -14,8 +14,12 @@ export function Work() {
         <p className="label label--dim">A selection of UI-focused front-end projects</p>
       </div>
 
-      {featuredProjects.map((project) => (
-        <ProjectCard key={project.id} project={project as FeaturedProject} />
+      {featuredProjects.map((project, index) => (
+        <ProjectCard
+          key={project.id}
+          project={project as FeaturedProject}
+          flip={index % 2 === 1}
+        />
       ))}
 
       {listedProjects.length ? (

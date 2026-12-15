@@ -12,6 +12,14 @@ import phoneTqf from './assets/phone/the-quality-food.jpg';
 import phoneEasySwimming from './assets/phone/easy-swimming.jpg';
 import phoneForza from './assets/phone/forza.jpg';
 import phoneLemonByte from './assets/phone/lemon-byte.jpg';
+import tallNorica from './assets/phone-tall/norica.jpg';
+import tallIwgt from './assets/phone-tall/iwgt.jpg';
+import tallEasySwimming from './assets/phone-tall/easy-swimming.jpg';
+import tallForza from './assets/phone-tall/forza.jpg';
+import tallTqf from './assets/phone-tall/the-quality-food.jpg';
+import tallLemonByte from './assets/phone-tall/lemon-byte.jpg';
+import tallSpecialMakers from './assets/phone-tall/special-makers.jpg';
+import tallGawazy from './assets/phone-tall/gawazy.jpg';
 import deskNorica from './assets/img/desk-norica.jpg';
 import deskIwgt from './assets/img/desk-iwgt.jpg';
 import deskEasySwimming from './assets/img/desk-easy-swimming.jpg';
@@ -48,6 +56,8 @@ export type Project = {
   image?: ProjectImage;
   /** real capture of the live site at 390px width */
   phone?: string;
+  /** full-page capture of the live site at 390px, scrolled inside the phone mockup */
+  phoneTall?: string;
 };
 
 const shotSizes =
@@ -69,6 +79,7 @@ export const projects: Project[] = [
   {
     id: 'norica',
     phone: phoneNorica,
+    phoneTall: tallNorica,
     index: '01',
     type: 'Client work',
     name: 'NoricaFood',
@@ -81,6 +92,7 @@ export const projects: Project[] = [
   {
     id: 'iwgt',
     phone: phoneIwgt,
+    phoneTall: tallIwgt,
     index: '02',
     type: 'Client work',
     name: 'IWGT',
@@ -92,6 +104,7 @@ export const projects: Project[] = [
   {
     id: 'easy-swimming',
     phone: phoneEasySwimming,
+    phoneTall: tallEasySwimming,
     index: '03',
     type: 'Client work',
     name: 'Easy Swimming',
@@ -104,6 +117,7 @@ export const projects: Project[] = [
   {
     id: 'forza',
     phone: phoneForza,
+    phoneTall: tallForza,
     index: '04',
     type: 'Client work',
     name: 'FORZA FOOTBALL CLUB',
@@ -116,6 +130,7 @@ export const projects: Project[] = [
   {
     id: 'the-quality-food',
     phone: phoneTqf,
+    phoneTall: tallTqf,
     index: '05',
     type: 'Client work',
     name: 'The Quality Food',
@@ -128,6 +143,7 @@ export const projects: Project[] = [
   {
     id: 'special-makers',
     phone: phoneSpecialMakers,
+    phoneTall: tallSpecialMakers,
     index: '06',
     type: 'Client work',
     name: 'Special Makers',
@@ -146,6 +162,7 @@ export const projects: Project[] = [
   {
     id: 'lemon-byte',
     phone: phoneLemonByte,
+    phoneTall: tallLemonByte,
     index: '07',
     type: 'Client work',
     name: 'Lemon Byte',
@@ -157,6 +174,7 @@ export const projects: Project[] = [
   {
     id: 'gawazy',
     phone: phoneGawazy,
+    phoneTall: tallGawazy,
     index: '08',
     type: 'Product work',
     name: 'Gawazy',
@@ -184,6 +202,7 @@ export const practiceProjects: Project[] = [
     line: 'Responsive food landing page using a public API to display meals dynamically.',
     tags: ['HTML', 'CSS', 'JavaScript', 'API'],
     href: null,
+    repo: 'https://github.com/hammadalla/resturant',
     status: 'No public URL on the CV',
   },
   {
@@ -194,6 +213,7 @@ export const practiceProjects: Project[] = [
     line: 'Landing page with external API integration and dynamic product rendering.',
     tags: ['React', 'API'],
     href: null,
+    repo: 'https://github.com/hammadalla/pala-store',
     status: 'No public URL on the CV',
   },
   {
@@ -204,6 +224,7 @@ export const practiceProjects: Project[] = [
     line: 'Search any city and view real-time temperature, conditions and humidity in a responsive interface.',
     tags: ['JavaScript', 'API'],
     href: null,
+    repo: 'https://github.com/hammadalla/weather-js',
     status: 'No public URL on the CV',
   },
 ];
@@ -425,7 +446,7 @@ export const process = {
 export const responsive = {
   label: 'Responsive',
   heading: 'One build, every screen',
-  sub: 'Checked at 1440, 1024, 768 and 390. The laptop and the browser frame carry the 1440 capture; the phone frames are separate captures of the same live site at 390px wide.',
+  sub: 'Checked at 1440, 1024, 768 and 390. Every pair below is the same build: the laptop carrying the 1440 capture, the phone beside it carrying the 390 one.',
 };
 
 /**
