@@ -60,6 +60,14 @@ export type Project = {
   phoneTall?: string;
 };
 
+import logoSpecialMakers from './assets/logos/special-makers.png';
+import logoQualityFood from './assets/logos/the-quality-food.png';
+import logoIwgt from './assets/logos/iwgt.svg';
+import logoNorica from './assets/logos/norica.png';
+import logoEasySwim from './assets/logos/easy-swim.png';
+import logoForza from './assets/logos/forza.png';
+import logoLemonByte from './assets/logos/lemon-byte.png';
+
 const shotSizes =
   '(max-width: 720px) calc(100vw - 40px), (max-width: 1024px) calc(100vw - 64px), 54vw';
 
@@ -244,41 +252,63 @@ export const clients: { name: string; href?: string }[] = [
   { name: 'Lemon Byte', href: 'https://lemon-byte.vercel.app/' },
 ];
 
-/** The businesses behind the projects, each described from its own site. */
-export const companyProfiles: { name: string; href: string; line: string }[] = [
+/** The businesses behind the projects: their own logo, and one line on what
+ *  each one does, taken from that company's site. `tone` is the plate the mark
+ *  needs behind it, because several of them are drawn in white. */
+export const companyProfiles: {
+  name: string;
+  href: string;
+  line: string;
+  logo: string;
+  tone: 'light' | 'dark';
+}[] = [
   {
     name: 'Special Makers',
     href: 'https://specialmakers.ae/',
+    logo: logoSpecialMakers,
+    tone: 'dark',
     line: 'Interior design and fit-out studio: creative design, precise execution, and homes where every detail counts.',
   },
   {
     name: 'The Quality Food',
     href: 'https://www.thequalityfood.com/',
+    logo: logoQualityFood,
+    tone: 'dark',
     line: 'Food supplier working from farm to fork, behind brands such as Al Tahera, Best Beef, Chicken Best and Food Land.',
   },
   {
     name: 'IWGT',
     href: 'https://iwgt.ae/',
+    logo: logoIwgt,
+    tone: 'dark',
     line: 'Dubai desk for USDT and USDC trading, settling AED the same business day and USD by SWIFT.',
   },
   {
     name: 'Norica Food',
     href: 'https://noricafood.com/',
+    logo: logoNorica,
+    tone: 'light',
     line: 'North Africa Company for Food Industries: Egyptian herbs, spices, pulses, fruit and vegetables for export.',
   },
   {
     name: 'Easy Swim',
     href: 'https://easyswimuae.com/',
+    logo: logoEasySwim,
+    tone: 'light',
     line: 'Swim academy with certified coaches, teaching toddlers through adults to swim.',
   },
   {
     name: 'Forza FC',
     href: 'https://forzafcuae.com/',
+    logo: logoForza,
+    tone: 'light',
     line: 'Football academy in Abu Dhabi, training players aged 3 to 18.',
   },
   {
     name: 'Lemon Byte',
     href: 'https://lemon-byte.vercel.app/',
+    logo: logoLemonByte,
+    tone: 'light',
     line: 'Marketing agency: social media campaigns, brand work and data-driven strategy.',
   },
 ];

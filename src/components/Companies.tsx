@@ -1,7 +1,7 @@
 import { companyProfiles } from '../content';
 import { Line } from './Line';
 
-/** The businesses behind the projects, one line each on what they do. */
+/** The businesses behind the projects: logo, name, one line on what they do. */
 export function Companies() {
   return (
     <section className="companies" id="companies" aria-labelledby="companies-title">
@@ -16,9 +16,14 @@ export function Companies() {
         {companyProfiles.map((company, index) => (
           <li className="row" key={company.name}>
             <p className="label row__index">{String(index + 1).padStart(2, '0')}</p>
-            <h3 className="row__name">
-              <Line>{company.name}</Line>
-            </h3>
+            <div className="company__id">
+              <span className={`company__logo company__logo--${company.tone}`} aria-hidden="true">
+                <img src={company.logo} alt="" loading="lazy" decoding="async" />
+              </span>
+              <h3 className="row__name">
+                <Line>{company.name}</Line>
+              </h3>
+            </div>
             <div className="row__body">
               <div className="row__text">
                 <p className="row__line">{company.line}</p>

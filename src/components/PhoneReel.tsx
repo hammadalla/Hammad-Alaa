@@ -25,6 +25,9 @@ export function PhoneReel({ projects }: { projects: Project[] }) {
     let active = -1;
     let snapTimer = 0;
 
+    const nextButton = reel.querySelector<HTMLButtonElement>('[data-reel="next"]');
+    const prevButton = reel.querySelector<HTMLButtonElement>('[data-reel="prev"]');
+
     const focus = () => {
       const middle = view.scrollLeft + view.clientWidth / 2;
       let best = 0;
@@ -45,6 +48,11 @@ export function PhoneReel({ projects }: { projects: Project[] }) {
       });
 
       active = best;
+
+      // The arrows say where the reel can still go: at an end, that one is spent.
+      const max = view.scrollWidth - view.clientWidth;
+      if (prevButton) prevButton.disabled = view.scrollLeft <= 1;
+      if (nextButton) nextButton.disabled = view.scrollLeft >= max - 1;
     };
 
     const goTo = (index: number) => {
@@ -74,8 +82,6 @@ export function PhoneReel({ projects }: { projects: Project[] }) {
 
     const onScroll = () => focus();
 
-    const nextButton = reel.querySelector<HTMLButtonElement>('[data-reel="next"]');
-    const prevButton = reel.querySelector<HTMLButtonElement>('[data-reel="prev"]');
     const onNext = () => goTo(active + 1);
     const onPrev = () => goTo(active - 1);
 
