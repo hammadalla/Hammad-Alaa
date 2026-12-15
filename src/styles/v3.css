@@ -434,11 +434,11 @@
 }
 
 .reel__viewport {
-  --reel-item: clamp(220px, 23vw, 300px);
+  --reel-item: clamp(140px, 13vw, 172px);
   display: block;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 34px calc(50% - var(--reel-item) / 2) 22px;
+  padding: 22px calc(50% - var(--reel-item) / 2) 18px;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -462,7 +462,7 @@
 .reel__track {
   display: flex;
   align-items: flex-start;
-  gap: clamp(20px, 3.2vw, 46px);
+  gap: clamp(16px, 2.4vw, 34px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -472,10 +472,10 @@
   flex: 0 0 var(--reel-item);
   width: var(--reel-item);
   scroll-snap-align: center;
-  opacity: 0.3;
-  transform: scale(0.86);
+  opacity: 0.55;
+  transform: scale(0.94);
   transform-origin: 50% 42%;
-  filter: saturate(0.45) brightness(0.82);
+  filter: saturate(0.62) brightness(0.9);
   transition: opacity 500ms var(--ease), transform 500ms var(--ease), filter 500ms ease;
 }
 
@@ -493,17 +493,6 @@
   overflow: hidden;
 }
 
-.reel__item .mk__tall {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: auto;
-  object-fit: initial;
-  opacity: 1;
-  will-change: transform;
-}
-
 /* the frame goes black on the phone that is running */
 
 .reel__item.is-active .mk__shell {
@@ -516,7 +505,7 @@
 }
 
 .reel__name {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   text-align: center;
   color: var(--ink-soft);
 }
@@ -565,6 +554,21 @@
   text-align: center;
 }
 
+/* ---------- companies ---------- */
+
+.companies {
+  padding: 0 var(--pad) var(--section-gap);
+  scroll-margin-top: var(--topbar-h);
+}
+
+.rows--companies .row__name {
+  font-size: 18px;
+}
+
+.rows--companies .row__line {
+  max-width: 62ch;
+}
+
 /* ---------- breakpoints ---------- */
 
 @media (max-width: 1024px) {
@@ -579,8 +583,8 @@
 
 @media (max-width: 900px) {
   .reel__viewport {
-    --reel-item: min(70vw, 286px);
-    padding-top: 22px;
+    --reel-item: min(42vw, 158px);
+    padding-top: 18px;
   }
 
   .reel__arrow {

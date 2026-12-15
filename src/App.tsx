@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { About } from './components/About';
+import { Companies } from './components/Companies';
 import { Contact } from './components/Contact';
 import { Education, Experience, Skills } from './components/Experience';
 import { Footer } from './components/Footer';
@@ -61,6 +62,7 @@ export function App() {
         <Education />
         <Work />
         <Responsive />
+        <Companies />
         <Testimonials />
         <Contact />
       </main>

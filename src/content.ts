@@ -244,6 +244,45 @@ export const clients: { name: string; href?: string }[] = [
   { name: 'Lemon Byte', href: 'https://lemon-byte.vercel.app/' },
 ];
 
+/** The businesses behind the projects, each described from its own site. */
+export const companyProfiles: { name: string; href: string; line: string }[] = [
+  {
+    name: 'Special Makers',
+    href: 'https://specialmakers.ae/',
+    line: 'Interior design and fit-out studio: creative design, precise execution, and homes where every detail counts.',
+  },
+  {
+    name: 'The Quality Food',
+    href: 'https://www.thequalityfood.com/',
+    line: 'Food supplier working from farm to fork, behind brands such as Al Tahera, Best Beef, Chicken Best and Food Land.',
+  },
+  {
+    name: 'IWGT',
+    href: 'https://iwgt.ae/',
+    line: 'Dubai desk for USDT and USDC trading, settling AED the same business day and USD by SWIFT.',
+  },
+  {
+    name: 'Norica Food',
+    href: 'https://noricafood.com/',
+    line: 'North Africa Company for Food Industries: Egyptian herbs, spices, pulses, fruit and vegetables for export.',
+  },
+  {
+    name: 'Easy Swim',
+    href: 'https://easyswimuae.com/',
+    line: 'Swim academy with certified coaches, teaching toddlers through adults to swim.',
+  },
+  {
+    name: 'Forza FC',
+    href: 'https://forzafcuae.com/',
+    line: 'Football academy in Abu Dhabi, training players aged 3 to 18.',
+  },
+  {
+    name: 'Lemon Byte',
+    href: 'https://lemon-byte.vercel.app/',
+    line: 'Marketing agency: social media campaigns, brand work and data-driven strategy.',
+  },
+];
+
 // Must match his CV item for item: he gets asked about every entry, and the site
 // itself is not built in Next.js.
 export const stack = ['React', 'TypeScript', 'Redux', 'SCSS', 'Figma'];
