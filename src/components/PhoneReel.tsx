@@ -1,8 +1,31 @@
 import { useEffect, useRef } from 'react';
 import type { ReelEntry } from '../content';
 import { Line } from './Line';
-import { PhoneMockup } from './Mockup';
+import { PhoneMockup, BrowserMockup } from './Mockup';
 import { prefersReducedMotion } from '../motion/motion';
+
+/** One item's capture: the phone at 390, or the browser window at 1440 for a
+ * page whose phone layout breaks. */
+function Capture({ item }: { item: ReelEntry }) {
+  if (item.desktop) {
+    let host = '';
+    try {
+      host = item.href ? new URL(item.href).host : '';
+    } catch {
+      host = '';
+    }
+    return (
+      <BrowserMockup
+        src={item.desktop}
+        alt={`${item.name}, captured at desktop width`}
+        host={host}
+      />
+    );
+  }
+  return (
+    <PhoneMockup src={item.phone ?? ''} alt={`${item.name}, captured at phone width`} />
+  );
+}
 
 /**
  * "Also at phone width": a reel of small phone mockups, each holding its own
@@ -110,7 +133,7 @@ export function PhoneReel({ items }: { items: ReelEntry[] }) {
         <h2 className="label" id="phone-work-title">
           <Line>Also at phone width</Line>
         </h2>
-        <p className="label label--dim">Captured at 390</p>
+        <p className="label label--dim">Captured at 390 and 1440</p>
       </div>
 
       <div className="reel__wrap">
@@ -127,7 +150,10 @@ export function PhoneReel({ items }: { items: ReelEntry[] }) {
         >
           <ul className="reel__track">
             {items.map((item) => (
-              <li className="reel__item" key={item.id}>
+              <li
+                className={item.desktop ? 'reel__item reel__item--wide' : 'reel__item'}
+                key={item.id}
+              >
                 {item.href ? (
                   <a
                     className="reel__link"
@@ -135,18 +161,12 @@ export function PhoneReel({ items }: { items: ReelEntry[] }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <PhoneMockup
-                      src={item.phone}
-                      alt={`${item.name}, captured at phone width`}
-                    />
+                    <Capture item={item} />
                     <span className="reel__name label">{item.name}</span>
                   </a>
                 ) : (
                   <>
-                    <PhoneMockup
-                      src={item.phone}
-                      alt={`${item.name}, captured at phone width`}
-                    />
+                    <Capture item={item} />
                     <span className="reel__name label">{item.name}</span>
                   </>
                 )}

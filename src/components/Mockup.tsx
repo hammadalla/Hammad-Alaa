@@ -64,6 +64,36 @@ export function LaptopMockup({ image, className = '' }: { image: ProjectImage; c
   );
 }
 
+/** A CSS browser window carrying the 1440 capture. Used for the pages whose
+ * phone layout breaks, so the desktop view is the honest one to show. */
+export function BrowserMockup({
+  src,
+  alt,
+  host,
+  className = '',
+}: {
+  src: string;
+  alt: string;
+  host: string;
+  className?: string;
+}) {
+  return (
+    <div className={`mk mk--browser ${className}`.trim()}>
+      <div className="mk__bar" aria-hidden="true">
+        <span className="mk__dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="mk__url">{host}</span>
+      </div>
+      <div className="mk__screen">
+        <DeviceImage src={src} alt={alt} width={1440} height={900} />
+      </div>
+    </div>
+  );
+}
+
 /** A CSS phone carrying the 390 capture. `tall` swaps in a full-page capture
  * that the reel scrolls inside the screen. */
 export function PhoneMockup({

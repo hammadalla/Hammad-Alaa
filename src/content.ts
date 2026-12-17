@@ -12,6 +12,12 @@ import phoneTqf from './assets/phone/the-quality-food.jpg';
 import phoneEasySwimming from './assets/phone/easy-swimming.jpg';
 import phoneForza from './assets/phone/forza.jpg';
 import phoneLemonByte from './assets/phone/lemon-byte.jpg';
+import phoneWither from './assets/phone/wither.jpg';
+import phoneLareen from './assets/phone/lareen.jpg';
+import phoneUnisteel from './assets/phone/unisteel.jpg';
+import phoneRestaurant from './assets/phone/restaurant.jpg';
+import desktopPacklo from './assets/img/packlo.jpg';
+import desktopAgenciy from './assets/img/agenciy.jpg';
 import tallNorica from './assets/phone-tall/norica.jpg';
 import tallIwgt from './assets/phone-tall/iwgt.jpg';
 import tallEasySwimming from './assets/phone-tall/easy-swimming.jpg';
@@ -252,7 +258,11 @@ export type ReelEntry = {
   line: string;
   href: string | null;
   repo?: string;
-  phone: string;
+  /** the live page at 390, shown in a phone */
+  phone?: string;
+  /** the live page at 1440, shown in a browser window, for the pages whose
+   * phone layout breaks */
+  desktop?: string;
 };
 
 /**
@@ -284,6 +294,54 @@ export const githubReels: ReelEntry[] = [
     href: 'https://help-center-ecru.vercel.app/',
     repo: 'https://github.com/hammadalla/help-center',
     phone: phoneHelpCenter,
+  },
+  {
+    id: 'wither',
+    name: 'Wither',
+    line: 'Weather page: city search, current conditions and a three-day outlook.',
+    href: 'https://hammadalla.github.io/weather-js/',
+    repo: 'https://github.com/hammadalla/weather-js',
+    phone: phoneWither,
+  },
+  {
+    id: 'packlo',
+    name: 'Packlo',
+    line: 'Shipping platform front: courier partners, hero and a cost calculator.',
+    href: 'https://packlco.vercel.app/',
+    repo: 'https://github.com/hammadalla/packlco',
+    desktop: desktopPacklo,
+  },
+  {
+    id: 'agenciy',
+    name: 'Agenciy',
+    line: 'Agency site: split hero, then a numbered list of what the studio does.',
+    href: 'https://agenciy.vercel.app/',
+    repo: 'https://github.com/hammadalla/agenciy',
+    desktop: desktopAgenciy,
+  },
+  {
+    id: 'lareen',
+    name: 'Lareen',
+    line: 'Perfume shop front: an offers grid with sale badges and a collection block.',
+    href: 'https://hammadalla.github.io/Lareen/',
+    repo: 'https://github.com/hammadalla/Lareen',
+    phone: phoneLareen,
+  },
+  {
+    id: 'unisteel',
+    name: 'Unisteel',
+    line: 'Construction group: segments, services and project counters.',
+    href: 'https://hammadalla.github.io/unisteel/',
+    repo: 'https://github.com/hammadalla/unisteel',
+    phone: phoneUnisteel,
+  },
+  {
+    id: 'restaurant',
+    name: 'Restaurant',
+    line: 'Restaurant one-pager: sticky menu, hero and a grid of dishes.',
+    href: 'https://hammadalla.github.io/resturant/',
+    repo: 'https://github.com/hammadalla/resturant',
+    phone: phoneRestaurant,
   },
 ];
 

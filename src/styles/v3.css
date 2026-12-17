@@ -750,3 +750,76 @@
     filter: none;
   }
 }
+
+/* ── Browser frame: the 1440 capture, for pages whose phone layout breaks ── */
+
+.reel__viewport {
+  --reel-wide: clamp(300px, 34vw, 500px);
+}
+
+.mk--browser {
+  display: block;
+  width: 100%;
+}
+
+.mk__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #131315;
+}
+
+.mk__dots {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.mk__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mk__url {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.mk--browser .mk__screen {
+  aspect-ratio: 1440 / 900;
+  border-radius: 0 0 10px 10px;
+  background: #0f0f10;
+}
+
+.reel__item--wide {
+  flex: 0 0 var(--reel-wide);
+  width: var(--reel-wide);
+}
+
+.reel__item--wide .reel__line {
+  max-width: 42ch;
+}
+
+.reel__item.is-active .mk--browser .mk__bar,
+.reel__item.is-active .mk--browser .mk__screen {
+  border-color: rgba(210, 96, 58, 0.34);
+}
+
+@media (max-width: 900px) {
+  .reel__viewport {
+    --reel-wide: min(80vw, 330px);
+  }
+}
