@@ -12,6 +12,7 @@ import phoneTqf from './assets/phone/the-quality-food.jpg';
 import phoneEasySwimming from './assets/phone/easy-swimming.jpg';
 import phoneForza from './assets/phone/forza.jpg';
 import phoneLemonByte from './assets/phone/lemon-byte.jpg';
+import phonePalaStore from './assets/phone/pala-store.jpg';
 import phoneWither from './assets/phone/wither.jpg';
 import phoneLareen from './assets/phone/lareen.jpg';
 import phoneUnisteel from './assets/phone/unisteel.jpg';
@@ -294,6 +295,14 @@ export const githubReels: ReelEntry[] = [
     href: 'https://help-center-ecru.vercel.app/',
     repo: 'https://github.com/hammadalla/help-center',
     phone: phoneHelpCenter,
+  },
+  {
+    id: 'pala-store',
+    name: 'Pala Store',
+    line: 'Store front: hero, category nav and a product grid with prices.',
+    href: 'https://hammadalla.github.io/pala-store/',
+    repo: 'https://github.com/hammadalla/pala-store',
+    phone: phonePalaStore,
   },
   {
     id: 'wither',
