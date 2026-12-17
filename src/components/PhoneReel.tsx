@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { Project } from '../content';
+import type { ReelEntry } from '../content';
 import { Line } from './Line';
 import { PhoneMockup } from './Mockup';
 import { prefersReducedMotion } from '../motion/motion';
@@ -7,9 +7,10 @@ import { prefersReducedMotion } from '../motion/motion';
 /**
  * "Also at phone width": a reel of small phone mockups, each holding its own
  * 390 capture. The phone nearest the middle is the one in focus; nothing moves
- * inside the screens.
+ * inside the screens. Each item links to the live page, and to its repository
+ * where there is one.
  */
-export function PhoneReel({ projects }: { projects: Project[] }) {
+export function PhoneReel({ items }: { items: ReelEntry[] }) {
   const viewRef = useRef<HTMLDivElement | null>(null);
   const reelRef = useRef<HTMLDivElement | null>(null);
 
@@ -125,13 +126,42 @@ export function PhoneReel({ projects }: { projects: Project[] }) {
           tabIndex={0}
         >
           <ul className="reel__track">
-            {projects.map((project) => (
-              <li className="reel__item" key={project.id}>
-                <PhoneMockup
-                  src={project.phone ?? ''}
-                  alt={`${project.name}, captured at phone width`}
-                />
-                <p className="reel__name label">{project.name}</p>
+            {items.map((item) => (
+              <li className="reel__item" key={item.id}>
+                {item.href ? (
+                  <a
+                    className="reel__link"
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <PhoneMockup
+                      src={item.phone}
+                      alt={`${item.name}, captured at phone width`}
+                    />
+                    <span className="reel__name label">{item.name}</span>
+                  </a>
+                ) : (
+                  <>
+                    <PhoneMockup
+                      src={item.phone}
+                      alt={`${item.name}, captured at phone width`}
+                    />
+                    <span className="reel__name label">{item.name}</span>
+                  </>
+                )}
+                <p className="reel__line">{item.line}</p>
+                {item.repo ? (
+                  <a
+                    className="reel__repo label"
+                    href={item.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${item.name} on GitHub (opens in a new tab)`}
+                  >
+                    GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
               </li>
             ))}
           </ul>

@@ -1,4 +1,5 @@
-import { projects, responsive, responsiveLead } from '../content';
+import { githubReels, projects, responsive, responsiveLead } from '../content';
+import type { ReelEntry } from '../content';
 import { Line } from './Line';
 import { MockupPair } from './Mockup';
 import { LaptopStage } from './LaptopStage';
@@ -14,6 +15,19 @@ export function Responsive() {
   const rest = projects.filter(
     (project) => project.phoneTall && !responsiveLead.includes(project.id),
   );
+
+  // The client work runs first, then the work that lives on his GitHub.
+  const reel: ReelEntry[] = [
+    ...rest.map((project) => ({
+      id: project.id,
+      name: project.name,
+      line: project.reelLine ?? project.line,
+      href: project.href,
+      repo: project.repo,
+      phone: project.phone ?? '',
+    })),
+    ...githubReels,
+  ];
 
   return (
     <section className="responsive" id="responsive" aria-labelledby="responsive-title">
@@ -49,7 +63,7 @@ export function Responsive() {
         </div>
       </div>
 
-      {rest.length ? <PhoneReel projects={rest} /> : null}
+      {reel.length ? <PhoneReel items={reel} /> : null}
     </section>
   );
 }

@@ -20,6 +20,9 @@ import tallTqf from './assets/phone-tall/the-quality-food.jpg';
 import tallLemonByte from './assets/phone-tall/lemon-byte.jpg';
 import tallSpecialMakers from './assets/phone-tall/special-makers.jpg';
 import tallGawazy from './assets/phone-tall/gawazy.jpg';
+import phonePerleHero from './assets/phone/perle-hero.jpg';
+import phoneElMaqraa from './assets/phone/el-maqraa.jpg';
+import phoneHelpCenter from './assets/phone/help-center.jpg';
 import deskNorica from './assets/img/desk-norica.jpg';
 import deskIwgt from './assets/img/desk-iwgt.jpg';
 import deskEasySwimming from './assets/img/desk-easy-swimming.jpg';
@@ -58,6 +61,8 @@ export type Project = {
   phone?: string;
   /** full-page capture of the live site at 390px, scrolled inside the phone mockup */
   phoneTall?: string;
+  /** one short line for the reel caption: the line above, trimmed */
+  reelLine?: string;
 };
 
 import logoSpecialMakers from './assets/logos/special-makers.png';
@@ -86,6 +91,7 @@ const deskShot = (src: string, alt: string): ProjectImage => ({
 export const projects: Project[] = [
   {
     id: 'norica',
+    reelLine: 'Import and export platform for fresh produce.',
     phone: phoneNorica,
     phoneTall: tallNorica,
     index: '01',
@@ -99,6 +105,7 @@ export const projects: Project[] = [
   },
   {
     id: 'iwgt',
+    reelLine: 'Trading desk for USDT and USDC, in six languages.',
     phone: phoneIwgt,
     phoneTall: tallIwgt,
     index: '02',
@@ -111,6 +118,7 @@ export const projects: Project[] = [
   },
   {
     id: 'easy-swimming',
+    reelLine: 'Responsive site for a swim academy, built with React.',
     phone: phoneEasySwimming,
     phoneTall: tallEasySwimming,
     index: '03',
@@ -124,6 +132,7 @@ export const projects: Project[] = [
   },
   {
     id: 'forza',
+    reelLine: 'Landing site for a football academy, built with React.',
     phone: phoneForza,
     phoneTall: tallForza,
     index: '04',
@@ -137,6 +146,7 @@ export const projects: Project[] = [
   },
   {
     id: 'the-quality-food',
+    reelLine: 'Food processing company site, German machinery and recipes.',
     phone: phoneTqf,
     phoneTall: tallTqf,
     index: '05',
@@ -169,6 +179,7 @@ export const projects: Project[] = [
   },
   {
     id: 'lemon-byte',
+    reelLine: 'Site for a digital marketing agency.',
     phone: phoneLemonByte,
     phoneTall: tallLemonByte,
     index: '07',
@@ -231,6 +242,48 @@ export const practiceProjects: Project[] = [
     tags: ['JavaScript', 'API'],
     href: null,
     repo: 'https://github.com/hammadalla/weather-js',
+  },
+];
+
+/** One item in the phone reel. */
+export type ReelEntry = {
+  id: string;
+  name: string;
+  line: string;
+  href: string | null;
+  repo?: string;
+  phone: string;
+};
+
+/**
+ * His other public work, from his own GitHub. Each capture is the live page at
+ * 390, so the reel shows what is actually deployed, and the line says what the
+ * page does.
+ */
+export const githubReels: ReelEntry[] = [
+  {
+    id: 'perle-hero',
+    name: 'PERLÉ',
+    line: 'Interactive dress rail: hover to browse, click to see a piece on.',
+    href: 'https://hammadalla.github.io/perle-hero/',
+    repo: 'https://github.com/hammadalla/perle-hero',
+    phone: phonePerleHero,
+  },
+  {
+    id: 'el-maqraa',
+    name: 'Maqraa',
+    line: 'Monthly memorisation tracker for a Quran school, in Arabic RTL.',
+    href: 'https://elmaqr2a.vercel.app/',
+    repo: 'https://github.com/hammadalla/el_maqr2a',
+    phone: phoneElMaqraa,
+  },
+  {
+    id: 'help-center',
+    name: 'Founderz Help Centre',
+    line: 'Support centre with categorised articles, built from a JSON content file.',
+    href: 'https://help-center-ecru.vercel.app/',
+    repo: 'https://github.com/hammadalla/help-center',
+    phone: phoneHelpCenter,
   },
 ];
 
